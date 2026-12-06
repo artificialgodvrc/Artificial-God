@@ -298,7 +298,7 @@
 
   var denied = '';
   try { denied = sessionStorage.getItem('ag-denied') || ''; sessionStorage.removeItem('ag-denied'); } catch (e) {}
-  if (denied) inner = '<div class="denied">ACCESS DENIED : ' + ({ subject: '実験体情報', system: 'システム管理' }[denied] || '') + '<span>権限レベルが不足しています(要求 LV.5 / 現在 LV.4)。</span></div>' + inner;
+  if (denied) inner = '<div class="denied">ACCESS DENIED : ' + ({ subject: '実験体情報', system: 'システム管理' }[denied] || '') + '<span>この機能は施設内の端末からのみ接続できます。外部回線からの接続は許可されていません。</span></div>' + inner;
 
   app.innerHTML = frame(cur, inner);
   app.hidden = false;
